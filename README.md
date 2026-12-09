@@ -1,0 +1,59 @@
+# ui-foundation
+
+The shared layers of a design system, for apps that build with Tailwind CSS v4 and DaisyUI 5:
+
+| Path | Contents |
+| --- | --- |
+| `css/tokens.css` | Design tokens as `--uifkit-*` custom properties, light on `:root` and dark under `.dark` |
+| `css/themes.css` | The DaisyUI themes `foundation` and `foundation-dark`, set from the tokens |
+| `css/ui.css` | The Tailwind v4 entry: Tailwind, the tokens, DaisyUI, the themes and the token utilities |
+| `css/vendor/` | DaisyUI's standalone plugin files, at the version in `VERSION` |
+| `icons/sprite.svg` | An SVG sprite of the Lucide icons listed in `icons/icons.json` |
+| `js/dist/ui.esm.js` | The `theme` Stimulus controller |
+| `js/dist/head.min.js` | A script for the document head that applies the stored theme before the page is drawn |
+| `fixtures/` | The markup contract: for each component, named cases with inputs and the expected HTML |
+| `docs/` | Generated reference for the tokens, icons and components |
+
+## Installing
+
+```json
+"dependencies": {
+  "ui-foundation": "github:smallkitco/ui-foundation#v0.1.0"
+}
+```
+
+The tagged commit holds the built files, so npm installs it without a build. The app provides `tailwindcss` (4.3 or later) and `@hotwired/stimulus` (3.2 or later).
+
+## Using
+
+CSS, in the app's Tailwind entry:
+
+```css
+@import "ui-foundation/css/ui.css";
+@source "../views";
+```
+
+JavaScript:
+
+```js
+import { ThemeController } from "ui-foundation/js/dist/ui.esm.js";
+application.register("theme", ThemeController);
+```
+
+The theme is selected by `data-theme` (`foundation` or `foundation-dark`) and the `dark` class on the `html` element. The choice is stored in the `ui_theme` cookie (`light`, `dark` or `system`). Inline `js/dist/head.min.js` in the document head so the theme applies before the page is drawn.
+
+Icons:
+
+```html
+<svg class="uifkit-icon size-4" aria-hidden="true" focusable="false"><use href="/path/to/sprite.svg#uifkit-icon-check"></use></svg>
+```
+
+## Developing
+
+```sh
+npm install
+npm run build   # js/dist/, icons/sprite.svg, docs/
+npm test        # fixtures, icon names, build outputs, ui.css, and the Vitest suite
+```
+
+See `CONTRIBUTING.md`.
