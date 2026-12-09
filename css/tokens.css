@@ -1,0 +1,35 @@
+/*
+ * Design tokens. Colours are named by meaning. Light values are on :root; dark values apply under .dark.
+ * Views use them through the DaisyUI theme colours (themes.css) or the utilities in ui.css, not directly.
+ */
+:root {
+  --uifkit-surface: #ffffff;
+  --uifkit-surface-raised: #ffffff;
+  --uifkit-surface-sunken: #f9fafb;
+  --uifkit-line: #e5e7eb;
+  --uifkit-ink: #111827;
+  --uifkit-ink-muted: #6b7280;
+  --uifkit-ink-faint: #9ca3af;
+  --uifkit-accent: #1e3a5f;
+  --uifkit-accent-ink: #ffffff;
+  --uifkit-success: #15803d;
+  --uifkit-warning: #a16207;
+  --uifkit-danger: #dc2626;
+  --uifkit-overlay: rgb(17 24 39 / 0.5);
+}
+
+.dark {
+  --uifkit-surface: #1f2937;
+  --uifkit-surface-raised: #374151;
+  --uifkit-surface-sunken: #111827;
+  --uifkit-line: #374151;
+  --uifkit-ink: #ffffff;
+  --uifkit-ink-muted: #9ca3af;
+  --uifkit-ink-faint: #6b7280;
+  --uifkit-accent: #6d8dad;
+  --uifkit-accent-ink: #102a43;
+  --uifkit-success: #4ade80;
+  --uifkit-warning: #facc15;
+  --uifkit-danger: #f87171;
+  --uifkit-overlay: rgb(17 24 39 / 0.8);
+}
