@@ -75,7 +75,7 @@ Icons:
 ```sh
 npm install
 npm run build   # js/dist/, icons/sprite.svg, docs/
-npm test        # fixture schema, then the Vitest suite
+npm test        # Vitest: fixtures, ui.css, the theme controller, the head script and the sprite
 ```
 
 See `CONTRIBUTING.md`.
