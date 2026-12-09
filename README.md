@@ -39,7 +39,7 @@ The values are in `css/tokens.css`.
 
 ```json
 "dependencies": {
-  "ui-foundation": "github:smallkitco/ui-foundation#v0.1.0"
+  "ui-foundation": "github:smallkitco/ui-foundation#v0.3.0"
 }
 ```
 

@@ -2,7 +2,46 @@
 
 Lucide icons in `icons/sprite.svg`. Each symbol's id is `uifkit-icon-<name>`. To add an icon, add its Lucide name to `icons/icons.json` and run `npm run build`.
 
+- `activity`
+- `archive`
+- `ban`
+- `blocks`
+- `book-open`
+- `building-2`
+- `chart-line`
 - `check`
+- `chevron-down`
+- `clipboard-list`
+- `code-xml`
+- `credit-card`
+- `external-link`
+- `file-text`
+- `flask-conical`
+- `globe`
+- `house`
+- `inbox`
+- `key`
+- `key-round`
+- `layers`
+- `layout-dashboard`
+- `layout-grid`
+- `link`
+- `log-out`
+- `mail`
+- `menu`
+- `messages-square`
 - `monitor`
 - `moon`
+- `panels-top-left`
+- `plug`
+- `search`
+- `settings`
+- `shield-check`
+- `sliders-horizontal`
+- `square-pen`
 - `sun`
+- `triangle-alert`
+- `user`
+- `users`
+- `wifi`
+- `zap`

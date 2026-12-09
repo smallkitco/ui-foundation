@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0
+
+- 39 Lucide icons added for application navigation; the sprite has 43.
+
 ## 0.2.0
 
 - Removed the fixtures, the fixture schema and the generated component docs. Each app tests its own component markup.
