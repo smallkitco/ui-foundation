@@ -5,6 +5,7 @@ import { mkdir, readFile, readdir, rm, writeFile, copyFile } from "node:fs/promi
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
+import svgstore from "svgstore";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const out = process.argv[2] ?? root;
@@ -36,30 +37,17 @@ async function buildJs() {
   });
 }
 
-const SYMBOL_ATTRIBUTES = ["fill", "stroke", "stroke-width", "stroke-linecap", "stroke-linejoin"];
+// Lucide draws with these attributes on each icon's root element; svgstore copies them onto each symbol.
+const DRAWING_ATTRIBUTES = ["fill", "stroke", "stroke-width", "stroke-linecap", "stroke-linejoin"];
 
 async function buildSprite() {
   const names = JSON.parse(await readFile(join(root, "icons/icons.json"), "utf8"));
-  const symbols = [];
+  const sprite = svgstore({ copyAttrs: DRAWING_ATTRIBUTES });
   for (const name of names) {
     const svg = await readFile(join(root, "node_modules/lucide-static/icons", `${name}.svg`), "utf8");
-    const open = svg.match(/<svg([^>]*)>/);
-    const attributes = SYMBOL_ATTRIBUTES.map((attribute) => {
-      const value = open[1].match(new RegExp(`\\s${attribute}="([^"]*)"`));
-      return value ? ` ${attribute}="${value[1]}"` : "";
-    }).join("");
-    const body = svg
-      .slice(open.index + open[0].length, svg.lastIndexOf("</svg>"))
-      .split("\n")
-      .map((line) => line.trim())
-      .filter(Boolean)
-      .join("");
-    symbols.push(`  <symbol id="uifkit-icon-${name}" viewBox="0 0 24 24"${attributes}>${body}</symbol>`);
+    sprite.add(`uifkit-icon-${name}`, svg);
   }
-  await write(
-    "icons/sprite.svg",
-    `<svg xmlns="http://www.w3.org/2000/svg" style="display: none">\n${symbols.join("\n")}\n</svg>\n`
-  );
+  await write("icons/sprite.svg", `${sprite.toString()}\n`);
   await mkdir(join(out, "icons"), { recursive: true });
   await copyFile(join(root, "node_modules/lucide-static/LICENSE"), join(out, "icons/LICENSE-lucide"));
   return names;

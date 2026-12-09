@@ -31,6 +31,7 @@
     "esbuild": "0.28.2",
     "jsdom": "31.0.1",
     "lucide-static": "1.89.0",
+    "svgstore": "3.0.1",
     "tailwindcss": "4.3.5",
     "vitest": "5.1.2"
   }
