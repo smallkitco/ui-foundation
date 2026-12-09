@@ -4,19 +4,12 @@
 
 This repository is public. It holds only the parts of a design system that do not depend on any one app:
 
-- Primitives: tokens, themes, icons, and components such as a button, badge, icon, menu or sidebar.
-- Screens and app-specific components stay in the app that owns them.
-- Fixtures and docs use neutral example content ("Save", "Item name", "Active"), never product data.
+- Tokens, themes, icons and behaviour scripts.
+- Components and screens stay in the app that renders them, with their own tests.
+- Docs use neutral example content ("Save", "Item name", "Active"), never product data.
 - No internal URLs, host names, product rules or customer information.
 
 Reviewers check these rules on every pull request.
-
-## Changing a component
-
-1. Change the markup and its fixture in `fixtures/`.
-2. Run `npm run build` and `npm test`.
-3. Add an entry to `CHANGELOG.md` naming the changed fixture.
-4. After release, each app bumps its version and updates its wrapper until its fixture tests pass.
 
 ## Adding an icon
 
@@ -39,4 +32,4 @@ Change the version in `scripts/vendor-daisyui.mjs`, run `npm run vendor:daisyui`
    gh release create v<version> -R smallkitco/ui-foundation --target main --title v<version> --notes "<the CHANGELOG entry>"
    ```
 
-A changed fixture is a minor version before 1.0 and a major version after it.
+A removed or renamed token, theme, icon or script is a minor version before 1.0 and a major version after it.
