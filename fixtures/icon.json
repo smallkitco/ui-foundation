@@ -5,12 +5,12 @@
     {
       "name": "default",
       "args": { "name": "check" },
-      "html": "<svg class=\"uifkit-icon size-4\" aria-hidden=\"true\" focusable=\"false\"><use href=\"{{sprite}}#uifkit-icon-check\"></use></svg>"
+      "html": "<svg class=\"size-4\" aria-hidden=\"true\"><use href=\"{{sprite}}#uifkit-icon-check\"></use></svg>"
     },
     {
       "name": "large",
       "args": { "name": "check", "size": "lg" },
-      "html": "<svg class=\"uifkit-icon size-5\" aria-hidden=\"true\" focusable=\"false\"><use href=\"{{sprite}}#uifkit-icon-check\"></use></svg>"
+      "html": "<svg class=\"size-5\" aria-hidden=\"true\"><use href=\"{{sprite}}#uifkit-icon-check\"></use></svg>"
     }
   ]
 }

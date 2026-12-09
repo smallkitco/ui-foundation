@@ -1,16 +1,9 @@
-// Downloads DaisyUI's standalone plugin files and licence, at the version named in VERSION, into css/vendor/.
-// Run by hand when DaisyUI is upgraded; the files are committed.
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+// Downloads DaisyUI's standalone plugin files and licence into css/vendor/.
+// Run by hand when DaisyUI is upgraded: change the version below, run it, and commit css/vendor/.
+import { writeFile, mkdir } from "node:fs/promises";
 
-const root = new URL("..", import.meta.url);
-const versions = Object.fromEntries(
-  (await readFile(new URL("VERSION", root), "utf8"))
-    .trim()
-    .split("\n")
-    .map((line) => line.split(" "))
-);
-const version = versions.daisyui;
-const vendor = new URL("css/vendor/", root);
+const version = "5.8.3";
+const vendor = new URL("../css/vendor/", import.meta.url);
 await mkdir(vendor, { recursive: true });
 
 const files = {

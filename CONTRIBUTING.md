@@ -20,19 +20,19 @@ Reviewers check these rules on every pull request.
 
 ## Adding an icon
 
-Add the Lucide name to `icons/icons.json`, then run `npm run build`. `npm test` fails if the name is not in the pinned `lucide-static`.
+Add the Lucide name to `icons/icons.json`, then run `npm run build`. The build fails if the name is not in the pinned `lucide-static`.
 
 ## Upgrading DaisyUI
 
-Change the `daisyui` line in `VERSION`, then run `npm run vendor:daisyui` and commit `css/vendor/`.
+Change the version in `scripts/vendor-daisyui.mjs`, run `npm run vendor:daisyui`, commit `css/vendor/`, and name the version in `CHANGELOG.md`.
 
 ## Built files
 
-`js/dist/`, `icons/sprite.svg`, `icons/LICENSE-lucide` and `docs/` are committed. `npm test` fails when they differ from a fresh build; run `npm run build` and commit the result.
+`js/dist/`, `icons/sprite.svg`, `icons/LICENSE-lucide` and `docs/` are committed. CI runs `npm run build` and fails if the result differs from what is committed; run `npm run build` and commit the result.
 
 ## Releasing
 
-1. In one pull request, set the new version in `package.json` and on the first line of `VERSION`, and add its entry to `CHANGELOG.md`.
+1. In one pull request, set the new version in `package.json` and add its entry to `CHANGELOG.md`.
 2. After it is merged, create the tag and the release:
 
    ```sh

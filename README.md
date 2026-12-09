@@ -7,12 +7,34 @@ The shared layers of a design system, for apps that build with Tailwind CSS v4 a
 | `css/tokens.css` | Design tokens as `--uifkit-*` custom properties, light on `:root` and dark under `.dark` |
 | `css/themes.css` | The DaisyUI themes `foundation` and `foundation-dark`, set from the tokens |
 | `css/ui.css` | The Tailwind v4 entry: Tailwind, the tokens, DaisyUI, the themes and the token utilities |
-| `css/vendor/` | DaisyUI's standalone plugin files, at the version in `VERSION` |
+| `css/vendor/` | DaisyUI's standalone plugin files (DaisyUI 5.8.3) |
 | `icons/sprite.svg` | An SVG sprite of the Lucide icons listed in `icons/icons.json` |
 | `js/dist/ui.esm.js` | The `theme` Stimulus controller |
 | `js/dist/head.min.js` | A script for the document head that applies the stored theme before the page is drawn |
 | `fixtures/` | The markup contract: for each component, named cases with inputs and the expected HTML |
-| `docs/` | Generated reference for the tokens, icons and components |
+| `docs/` | Generated reference for the icons and components |
+
+## Tokens
+
+Views use the DaisyUI colour names where DaisyUI has one, and the token utilities for the rest.
+
+| Token | Meaning | Utility |
+| --- | --- | --- |
+| `--uifkit-surface` | Page and panel background | `bg-base-100` |
+| `--uifkit-surface-raised` | Menus, popovers, dialogs | `bg-surface-raised` |
+| `--uifkit-surface-sunken` | Recessed areas | `bg-base-200` |
+| `--uifkit-line` | Borders and dividers | `border-base-300` |
+| `--uifkit-ink` | Main text | `text-base-content` |
+| `--uifkit-ink-muted` | Secondary text | `text-ink-muted` |
+| `--uifkit-ink-faint` | Placeholder and disabled text | `text-ink-faint` |
+| `--uifkit-accent` | Primary actions and links | `bg-primary`, `text-primary` |
+| `--uifkit-accent-ink` | Text on the accent | `text-primary-content` |
+| `--uifkit-success` | Success status | `text-success` |
+| `--uifkit-warning` | Warning status | `text-warning` |
+| `--uifkit-danger` | Errors and destructive actions | `text-error` |
+| `--uifkit-overlay` | Dialog backdrop | `bg-overlay` |
+
+The values are in `css/tokens.css`.
 
 ## Installing
 
@@ -45,7 +67,7 @@ The theme is selected by `data-theme` (`foundation` or `foundation-dark`) and th
 Icons:
 
 ```html
-<svg class="uifkit-icon size-4" aria-hidden="true" focusable="false"><use href="/path/to/sprite.svg#uifkit-icon-check"></use></svg>
+<svg class="size-4" aria-hidden="true"><use href="/path/to/sprite.svg#uifkit-icon-check"></use></svg>
 ```
 
 ## Developing
@@ -53,7 +75,7 @@ Icons:
 ```sh
 npm install
 npm run build   # js/dist/, icons/sprite.svg, docs/
-npm test        # fixtures, icon names, build outputs, ui.css, and the Vitest suite
+npm test        # fixture schema, then the Vitest suite
 ```
 
 See `CONTRIBUTING.md`.

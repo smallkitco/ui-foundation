@@ -4,6 +4,6 @@
 
 - Tokens (`--uifkit-*`), the DaisyUI themes `foundation` and `foundation-dark`, and the Tailwind v4 entry `css/ui.css`, with DaisyUI 5.8.3.
 - Token utilities: `bg-surface-raised`, `text-ink-muted`, `text-ink-faint`, `bg-overlay`.
-- Icon sprite with 16 Lucide 1.89.0 icons.
+- Icon sprite with 4 Lucide 1.89.0 icons: `check`, `monitor`, `moon`, `sun`.
 - The `theme` Stimulus controller and the document head script; the choice is stored in the `ui_theme` cookie.
 - Fixture schema and the `icon` fixture.

@@ -11,8 +11,7 @@
     "js/dist/",
     "fixtures/",
     "docs/",
-    "LICENSE",
-    "VERSION"
+    "LICENSE"
   ],
   "scripts": {
     "build": "node scripts/build.mjs",

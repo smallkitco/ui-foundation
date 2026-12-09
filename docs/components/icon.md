@@ -15,7 +15,7 @@ Arguments:
 HTML:
 
 ```html
-<svg class="uifkit-icon size-4" aria-hidden="true" focusable="false"><use href="{{sprite}}#uifkit-icon-check"></use></svg>
+<svg class="size-4" aria-hidden="true"><use href="{{sprite}}#uifkit-icon-check"></use></svg>
 ```
 
 ## large
@@ -32,5 +32,5 @@ Arguments:
 HTML:
 
 ```html
-<svg class="uifkit-icon size-5" aria-hidden="true" focusable="false"><use href="{{sprite}}#uifkit-icon-check"></use></svg>
+<svg class="size-5" aria-hidden="true"><use href="{{sprite}}#uifkit-icon-check"></use></svg>
 ```
