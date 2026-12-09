@@ -64,6 +64,18 @@ application.register("theme", ThemeController);
 
 The theme is selected by `data-theme` (`foundation` or `foundation-dark`) and the `dark` class on the `html` element. The choice is stored in the `ui_theme` cookie (`light`, `dark` or `system`). Inline `js/dist/head.min.js` in the document head so the theme applies before the page is drawn.
 
+The theme choice, for example inside a menu:
+
+```html
+<div role="group" aria-label="Theme" data-controller="theme" data-theme-cookie-domain-value=".example.com">
+  <button role="menuitemradio" data-theme-target="option" data-action="theme#select" data-theme-choice-param="light">Light</button>
+  <button role="menuitemradio" data-theme-target="option" data-action="theme#select" data-theme-choice-param="dark">Dark</button>
+  <button role="menuitemradio" data-theme-target="option" data-action="theme#select" data-theme-choice-param="system">System</button>
+</div>
+```
+
+The controller sets `aria-checked` on each option, so options need a checkable role such as `menuitemradio`. When the applied theme changes, it dispatches `theme:changed` on `document` with `detail: { dark }`, so charts and canvases that draw with their own colours can redraw.
+
 Icons:
 
 ```html

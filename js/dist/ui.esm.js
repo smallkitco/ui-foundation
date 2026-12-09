@@ -26,7 +26,9 @@ var theme_controller_default = class extends Controller {
   static targets = ["option"];
   connect() {
     this.query = darkQuery();
-    this.followSystem = () => applyChoice(this.choice);
+    this.followSystem = () => {
+      if (this.choice === "system") this.applyAndAnnounce(this.choice);
+    };
     this.query.addEventListener("change", this.followSystem);
     this.choice = CHOICES.includes(this.choiceValue) ? this.choiceValue : readChoice();
     applyChoice(this.choice);
@@ -38,9 +40,14 @@ var theme_controller_default = class extends Controller {
   select({ params: { choice } }) {
     if (!CHOICES.includes(choice)) return;
     this.choice = choice;
-    applyChoice(choice);
+    this.applyAndAnnounce(choice);
     this.writeCookie(choice);
     this.markOptions();
+  }
+  applyAndAnnounce(choice) {
+    applyChoice(choice);
+    const dark = document.documentElement.classList.contains("dark");
+    document.dispatchEvent(new CustomEvent("theme:changed", { detail: { dark } }));
   }
   writeCookie(choice) {
     let cookie = `${COOKIE}=${choice}; Path=/; Max-Age=31536000; SameSite=Lax`;

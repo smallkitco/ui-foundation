@@ -34,9 +34,9 @@ function cookieWrites() {
 async function mount(attributes = "") {
   document.body.innerHTML = `
     <div data-controller="theme" ${attributes}>
-      <button data-theme-target="option" data-action="theme#select" data-theme-choice-param="light">Light</button>
-      <button data-theme-target="option" data-action="theme#select" data-theme-choice-param="dark">Dark</button>
-      <button data-theme-target="option" data-action="theme#select" data-theme-choice-param="system">System</button>
+      <button role="menuitemradio" data-theme-target="option" data-action="theme#select" data-theme-choice-param="light">Light</button>
+      <button role="menuitemradio" data-theme-target="option" data-action="theme#select" data-theme-choice-param="dark">Dark</button>
+      <button role="menuitemradio" data-theme-target="option" data-action="theme#select" data-theme-choice-param="system">System</button>
     </div>`;
   const application = Application.start();
   application.register("theme", ThemeController);
@@ -130,6 +130,27 @@ describe("theme controller", () => {
     listeners.forEach((listener) => listener());
 
     expect(document.documentElement.dataset.theme).toBe("foundation");
+  });
+
+  it("dispatches theme:changed with the applied theme on a choice and on a system change, not on connect", async () => {
+    const events = [];
+    const record = (event) => events.push(event.detail);
+    document.addEventListener("theme:changed", record);
+    application = await mount('data-theme-choice-value="system"');
+    expect(events).toEqual([]);
+
+    click("dark");
+    expect(events).toEqual([{ dark: true }]);
+
+    click("system");
+    systemDark = true;
+    listeners.forEach((listener) => listener());
+    expect(events).toEqual([{ dark: true }, { dark: false }, { dark: true }]);
+
+    click("light");
+    listeners.forEach((listener) => listener());
+    expect(events).toEqual([{ dark: true }, { dark: false }, { dark: true }, { dark: false }]);
+    document.removeEventListener("theme:changed", record);
   });
 
   it("reads the choice from the cookie when no value is given", async () => {
