@@ -11,8 +11,7 @@ The shared layers of a design system, for apps that build with Tailwind CSS v4 a
 | `icons/sprite.svg` | An SVG sprite of the Lucide icons listed in `icons/icons.json` |
 | `js/dist/ui.esm.js` | The `theme` Stimulus controller |
 | `js/dist/head.min.js` | A script for the document head that applies the stored theme before the page is drawn |
-| `fixtures/` | The markup contract: for each component, named cases with inputs and the expected HTML |
-| `docs/` | Generated reference for the icons and components |
+| `docs/` | Generated reference for the icons |
 
 ## Tokens
 
@@ -87,7 +86,7 @@ Icons:
 ```sh
 npm install
 npm run build   # js/dist/, icons/sprite.svg, docs/
-npm test        # Vitest: fixtures, ui.css, the theme controller, the head script and the sprite
+npm test        # Vitest: ui.css, the theme controller, the head script and the sprite
 ```
 
 See `CONTRIBUTING.md`.

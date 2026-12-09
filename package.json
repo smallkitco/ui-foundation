@@ -1,7 +1,7 @@
 {
   "name": "ui-foundation",
-  "version": "0.1.0",
-  "description": "Design tokens, DaisyUI themes, a Tailwind v4 entry, an icon sprite, behaviour scripts and component fixtures.",
+  "version": "0.2.0",
+  "description": "Design tokens, DaisyUI themes, a Tailwind v4 entry, an icon sprite and behaviour scripts.",
   "license": "MIT",
   "private": true,
   "type": "module",
@@ -9,7 +9,6 @@
     "css/",
     "icons/",
     "js/dist/",
-    "fixtures/",
     "docs/",
     "LICENSE"
   ],
@@ -25,7 +24,6 @@
   "devDependencies": {
     "@hotwired/stimulus": "3.2.2",
     "@tailwindcss/cli": "4.3.5",
-    "ajv": "8.20.0",
     "esbuild": "0.28.2",
     "jsdom": "31.0.1",
     "lucide-static": "1.89.0",

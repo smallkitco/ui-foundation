@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0
+
+- Removed the fixtures, the fixture schema and the generated component docs. Each app tests its own component markup.
+
 ## 0.1.0
 
 - Tokens (`--uifkit-*`), the DaisyUI themes `foundation` and `foundation-dark`, and the Tailwind v4 entry `css/ui.css`, with DaisyUI 5.8.3.
