@@ -1,6 +1,6 @@
 {
   "name": "ui-foundation",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Design tokens, DaisyUI themes, a Tailwind v4 entry, an icon sprite and behaviour scripts.",
   "license": "MIT",
   "private": true,
