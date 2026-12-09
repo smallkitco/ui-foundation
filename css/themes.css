@@ -1,0 +1,47 @@
+/*
+ * The DaisyUI themes. Both read the tokens; the dark values come from .dark in tokens.css.
+ * A theme is selected with data-theme on the html element, set together with the dark class.
+ */
+@plugin "./vendor/daisyui-theme.mjs" {
+  name: "foundation";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+  --color-base-100: var(--uifkit-surface);
+  --color-base-200: var(--uifkit-surface-sunken);
+  --color-base-300: var(--uifkit-line);
+  --color-base-content: var(--uifkit-ink);
+  --color-primary: var(--uifkit-accent);
+  --color-primary-content: var(--uifkit-accent-ink);
+  --color-success: var(--uifkit-success);
+  --color-warning: var(--uifkit-warning);
+  --color-error: var(--uifkit-danger);
+  --radius-box: 0.5rem;
+  --radius-field: 0.375rem;
+  --radius-selector: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin "./vendor/daisyui-theme.mjs" {
+  name: "foundation-dark";
+  default: false;
+  prefersdark: false;
+  color-scheme: dark;
+  --color-base-100: var(--uifkit-surface);
+  --color-base-200: var(--uifkit-surface-sunken);
+  --color-base-300: var(--uifkit-line);
+  --color-base-content: var(--uifkit-ink);
+  --color-primary: var(--uifkit-accent);
+  --color-primary-content: var(--uifkit-accent-ink);
+  --color-success: var(--uifkit-success);
+  --color-warning: var(--uifkit-warning);
+  --color-error: var(--uifkit-danger);
+  --radius-box: 0.5rem;
+  --radius-field: 0.375rem;
+  --radius-selector: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
